@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static site + proposal API for Faithful · Жаратман.
 
-Stdlib only. Run:  python3 server.py  (PORT, FAITHFUL_DATA, ADMIN_TOKEN env vars optional)
+Stdlib only. Run:  python3 server.py  (HOST, PORT, FAITHFUL_DATA, ADMIN_TOKEN env vars optional)
 
 POST /api/proposals      one proposal as JSON -> appended to <data>/proposals.jsonl
 GET  /api/proposals      all proposals (requires header  Authorization: Bearer $ADMIN_TOKEN)
@@ -128,6 +128,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     load_ids()
+    host = os.environ.get("HOST", "")
     port = int(os.environ.get("PORT", "8000"))
     print(f"Serving {ROOT} on http://localhost:{port}  (proposals -> {STORE})")
-    ThreadingHTTPServer(("", port), Handler).serve_forever()
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
