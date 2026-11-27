@@ -9,3 +9,5 @@ node_modules/
 *.mp3
 *.wav
 *.flac
+data/
+__pycache__/
